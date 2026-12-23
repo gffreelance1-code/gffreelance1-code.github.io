@@ -7,24 +7,33 @@
 <meta name="description" content="Plantilla para ponderar encuestas por raking: margen de error, intervalo, CV y alerta de cifras poco confiables. Excel, Python y R. US$ 39.">
 <link rel="canonical" href="https://gffreelance1-code.github.io/plantillas/ponderacion-de-encuestas/">
 <meta property="og:type" content="product"><meta property="og:site_name" content="GF Analytics"><meta property="og:locale" content="es_CL"><meta property="og:title" content="Ponderación de encuestas en Excel, Python y R | GF Analytics"><meta property="og:description" content="Plantilla para ponderar encuestas por raking: margen de error, intervalo, CV y alerta de cifras poco confiables. Excel, Python y R. US$ 39."><meta property="og:url" content="https://gffreelance1-code.github.io/plantillas/ponderacion-de-encuestas/"><meta property="og:image" content="https://gffreelance1-code.github.io/img/encuestas-estimaciones.png"><meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0b1326">
 <link rel="icon" href="/icono.svg" type="image/svg+xml">
 <link rel="stylesheet" href="/estilo.css">
+<script src="/app.js" defer></script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Inicio", "item": "https://gffreelance1-code.github.io/"}, {"@type": "ListItem", "position": 2, "name": "Plantillas", "item": "https://gffreelance1-code.github.io/plantillas/"}, {"@type": "ListItem", "position": 3, "name": "Ponderación de encuestas", "item": "https://gffreelance1-code.github.io/plantillas/ponderacion-de-encuestas/"}]}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "Product", "name": "Plantilla de ponderación de encuestas (raking) con margen de error", "description": "Plantilla para ponderar encuestas por raking: margen de error, intervalo, CV y alerta de cifras poco confiables. Excel, Python y R. US$ 39.", "image": ["https://gffreelance1-code.github.io/img/encuestas-estimaciones.png", "https://gffreelance1-code.github.io/img/encuestas-ponderacion.png", "https://gffreelance1-code.github.io/img/encuestas-verificacion.png"], "brand": {"@type": "Brand", "name": "GF Analytics"}, "offers": {"@type": "Offer", "price": "39", "priceCurrency": "USD", "availability": "https://schema.org/InStock", "url": "https://freelancer257.gumroad.com/l/lenaf"}}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "¿Qué es el raking y cuándo conviene?", "acceptedAnswer": {"@type": "Answer", "text": "Es un ajuste iterativo de pesos para que la muestra reproduzca los totales de varias variables de la población a la vez. Conviene cuando conoces esos totales y sospechas que quienes respondieron no son representativos en ellas."}}, {"@type": "Question", "name": "¿Sirve para diseños con estratos o conglomerados?", "acceptedAnswer": {"@type": "Answer", "text": "La plantilla no los incorpora en la varianza, así que puede subestimar el error. Para esos casos conviene software de diseño complejo."}}, {"@type": "Question", "name": "¿Necesito saber programar?", "acceptedAnswer": {"@type": "Answer", "text": "No para el Excel. Para Python o R hay que ejecutar un comando en la terminal; la guía trae ejemplos."}}, {"@type": "Question", "name": "¿Garantiza resultados correctos?", "acceptedAnswer": {"@type": "Answer", "text": "No. Corrige el sesgo que explican tus variables de calibración y cuantifica la incertidumbre bajo supuestos explícitos; no corrige errores de diseño o medición."}}]}</script>
 </head>
 <body>
 <a class="saltar" href="#contenido">Saltar al contenido</a>
-<header><div class="c"><nav aria-label="Principal">
-<a class="marca" href="/"><img src="/icono.svg" alt="" width="32" height="32">GF Analytics</a>
-<ul><li><a href="/#servicios">Servicios</a></li><li><a href="/plantillas/">Plantillas</a></li><li><a href="/guias/">Guías</a></li><li><a href="/#contacto">Contacto</a></li></ul>
-</nav></div></header>
-<main id="contenido"><div class="c">
+<header class="cab"><nav class="c" aria-label="Principal">
+<a class="marca" href="/"><img src="/icono.svg" alt="" width="30" height="30">GF Analytics</a>
+<ul><li><a href="/#servicios">Servicios</a></li><li><a href="/#proceso">Proceso</a></li><li><a href="/plantillas/">Plantillas</a></li><li><a href="/#portafolio">Portafolio</a></li><li><a href="/guias/">Guías</a></li><li><a href="/#contacto">Contacto</a></li></ul>
+<a class="cta" href="mailto:gf.freelance.1@gmail.com?subject=Cotizaci%C3%B3n&amp;body=Qu%C3%A9%20necesito%3A%0A%0APara%20cu%C3%A1ndo%3A%0A%0AArchivos%20o%20datos%20con%20los%20que%20cuento%20%28sin%20adjuntar%20datos%20personales%20ni%20confidenciales%29%3A%0A">Cotizar</a>
+</nav></header>
+<main id="contenido">
+<div class="c interior">
 <nav class="migas" aria-label="Ruta"><a href="/">Inicio</a> › <a href="/plantillas/">Plantillas</a> › <span aria-current="page">Ponderación de encuestas</span></nav>
-<article class="texto">
 <h1>Plantilla de ponderación de encuestas (raking) con margen de error</h1>
-<p>Carga tu base, ajusta los pesos a los totales de tu población y obtén estimaciones con intervalo de confianza y CV.</p>
+<p class="entrada">Carga tu base, ajusta los pesos a los totales de tu población y obtén estimaciones con intervalo de confianza y CV.</p>
+<div class="ficha">
+<aside class="compra" aria-label="Compra">
 <p class="precio">US$ 39</p>
-<p><a class="boton" href="https://freelancer257.gumroad.com/l/lenaf" rel="noopener">Comprar en Gumroad · US$ 39</a> <a class="boton sec" href="https://freelancer257.gumroad.com/l/czshq" rel="noopener">Ficha en inglés · US$ 39</a></p><p>Esta versión ya incluye los archivos en español e inglés; la ficha en inglés es para quien prefiere comprar en ese idioma.</p>
-<figure><img src="/img/encuestas-estimaciones.png" alt="Estimaciones con margen de error y marca de confiabilidad" width="960" height="540"><figcaption>Imagen ilustrativa dibujada con datos de ejemplo ficticios; no es una captura de pantalla.</figcaption></figure>
+<a class="boton" href="https://freelancer257.gumroad.com/l/lenaf" rel="noopener">Comprar en Gumroad · US$ 39</a>
+<a class="boton sec" href="https://freelancer257.gumroad.com/l/czshq" rel="noopener">Ficha en inglés · US$ 39</a><p>Esta versión ya incluye los archivos en español e inglés; la ficha en inglés es para quien prefiere comprar en ese idioma.</p>
+<p>El pago y la descarga se hacen en Gumroad.</p>
+</aside>
+<article class="articulo">
+<figure><img src="/img/encuestas-estimaciones.png" alt="Estimaciones con margen de error y marca de confiabilidad" width="960" height="540" fetchpriority="high"><figcaption>Imagen ilustrativa dibujada con datos de ejemplo ficticios; no es una captura de pantalla.</figcaption></figure>
 <h2>Qué problema resuelve</h2>
 <p>Quienes responden una encuesta rara vez se reparten igual que la población. Si hay más mujeres, más jóvenes o más personas de una zona, los promedios sin ponderar pueden quedar sesgados. El raking ajusta los pesos hasta que la muestra reproduce los totales conocidos.</p>
 <h2>Cómo funciona</h2>
@@ -37,15 +46,16 @@
 <h2>Preguntas frecuentes</h2>
 <h3>¿Qué es el raking y cuándo conviene?</h3><p>Es un ajuste iterativo de pesos para que la muestra reproduzca los totales de varias variables de la población a la vez. Conviene cuando conoces esos totales y sospechas que quienes respondieron no son representativos en ellas.</p><h3>¿Sirve para diseños con estratos o conglomerados?</h3><p>La plantilla no los incorpora en la varianza, así que puede subestimar el error. Para esos casos conviene software de diseño complejo.</p><h3>¿Necesito saber programar?</h3><p>No para el Excel. Para Python o R hay que ejecutar un comando en la terminal; la guía trae ejemplos.</p><h3>¿Garantiza resultados correctos?</h3><p>No. Corrige el sesgo que explican tus variables de calibración y cuantifica la incertidumbre bajo supuestos explícitos; no corrige errores de diseño o medición.</p>
 <p><a class="boton" href="https://freelancer257.gumroad.com/l/lenaf" rel="noopener">Comprar en Gumroad · US$ 39</a></p>
-<p>El pago y la descarga se hacen en Gumroad.</p>
 <p>Guía relacionada: <a href="/guias/margen-de-error-encuesta-ponderada/">cómo calcular el margen de error de una encuesta ponderada</a>.</p>
 <h2>¿Necesitas algo a tu medida?</h2>
 <p>Si la plantilla se te queda corta, <a href="/#contacto">pide una cotización por escrito</a>.</p>
 <h2>Otras plantillas</h2>
 <ul><li><a href="/plantillas/control-gastos-excel/">Control de gastos</a></li><li><a href="/plantillas/inventario-excel/">Inventario</a></li><li><a href="/plantillas/formato-cotizacion-excel/">Formato de cotización</a></li><li><a href="/plantillas/flujo-de-caja-excel/">Flujo de caja</a></li><li><a href="/plantillas/dashboard-power-bi-ventas/">Dashboard de ventas en Power BI</a></li></ul>
 </article>
-</div></main>
-<footer><div class="c">
+</div>
+</div>
+</main>
+<footer class="pie-sitio"><div class="c">
 <p>© 2026 GF Analytics · Santiago, Chile · trabajo remoto y por escrito.</p>
 <p><a href="mailto:gf.freelance.1@gmail.com">gf.freelance.1@gmail.com</a> · <a href="https://es.fiverr.com/gfanalytics">Fiverr</a> · <a href="https://github.com/gffreelance1-code/portafolio-datos">Portafolio en GitHub</a></p>
 </div></footer>
