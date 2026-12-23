@@ -1,0 +1,24 @@
+:root{--navy:#1F2A44;--azul:#1765C1;--suave:#4F5F76;--fondo:#F4F6FA;--borde:#DDE3EC}
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,"Segoe UI",Helvetica,Arial,sans-serif;color:var(--navy);background:var(--fondo);line-height:1.6}
+a{color:var(--azul)}a:focus-visible{outline:3px solid #F47230;outline-offset:2px}
+.c{max-width:1040px;margin:0 auto;padding:0 16px}.texto{max-width:760px}
+.saltar{position:absolute;left:-999px}.saltar:focus{left:8px;top:8px;background:#fff;padding:8px;z-index:9}
+header{background:var(--navy);color:#fff}
+header nav{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;padding:12px 0}
+.marca{display:flex;align-items:center;gap:8px;font-weight:700;font-size:1.2rem;color:#fff;text-decoration:none}
+header nav ul{display:flex;flex-wrap:wrap;gap:16px;list-style:none;margin:0;padding:0}header nav ul a{color:#E3E9F4}
+main{display:block;padding:24px 0 48px}
+h1{font-size:clamp(1.7rem,4.5vw,2.5rem);line-height:1.2;margin:16px 0}h2{margin:40px 0 12px;line-height:1.25}h3{margin:0 0 8px}
+.migas{font-size:.9rem;color:var(--suave)}
+.rejilla{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));padding:0;list-style:none}
+.tarjeta{background:#fff;border:1px solid var(--borde);border-radius:12px;padding:20px}
+img{max-width:100%;height:auto}figure{margin:16px 0}figure img{border:1px solid var(--borde);border-radius:8px}
+figcaption{font-size:.85rem;color:var(--suave)}
+.boton{display:inline-block;background:var(--azul);color:#fff;font-weight:600;padding:12px 20px;border-radius:8px;text-decoration:none;margin:4px 8px 4px 0}
+.boton.sec{background:#fff;color:var(--azul);border:1px solid var(--azul)}
+.precio{font-size:1.3rem;font-weight:700}
+.tabla{overflow-x:auto}table{border-collapse:collapse;background:#fff;width:100%}
+th,td{border:1px solid var(--borde);padding:6px 10px;text-align:left}
+pre{background:#fff;border:1px solid var(--borde);border-radius:8px;padding:12px;overflow-x:auto}
+footer{border-top:1px solid var(--borde);padding:24px 0;font-size:.9rem;color:var(--suave);background:#fff}

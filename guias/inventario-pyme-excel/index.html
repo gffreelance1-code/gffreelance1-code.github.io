@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cómo llevar el inventario de una pyme en Excel</title>
+<meta name="description" content="Guía para llevar inventario en Excel: códigos, movimientos, stock actual con fórmulas, stock mínimo, errores de digitación y valorización.">
+<link rel="canonical" href="https://gffreelance1-code.github.io/guias/inventario-pyme-excel/">
+<meta property="og:type" content="article"><meta property="og:site_name" content="GF Analytics"><meta property="og:locale" content="es_CL"><meta property="og:title" content="Cómo llevar el inventario de una pyme en Excel"><meta property="og:description" content="Guía para llevar inventario en Excel: códigos, movimientos, stock actual con fórmulas, stock mínimo, errores de digitación y valorización."><meta property="og:url" content="https://gffreelance1-code.github.io/guias/inventario-pyme-excel/"><meta property="og:image" content="https://gffreelance1-code.github.io/img/og.png"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/icono.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/estilo.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Inicio", "item": "https://gffreelance1-code.github.io/"}, {"@type": "ListItem", "position": 2, "name": "Guías", "item": "https://gffreelance1-code.github.io/guias/"}, {"@type": "ListItem", "position": 3, "name": "Inventario de una pyme", "item": "https://gffreelance1-code.github.io/guias/inventario-pyme-excel/"}]}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Cómo llevar el inventario de una pyme en Excel", "description": "Guía para llevar inventario en Excel: códigos, movimientos, stock actual con fórmulas, stock mínimo, errores de digitación y valorización.", "datePublished": "2026-12-23", "inLanguage": "es", "mainEntityOfPage": "https://gffreelance1-code.github.io/guias/inventario-pyme-excel/", "image": "https://gffreelance1-code.github.io/img/og.png", "author": {"@type": "Organization", "name": "GF Analytics", "url": "https://gffreelance1-code.github.io/"}, "publisher": {"@type": "Organization", "name": "GF Analytics", "url": "https://gffreelance1-code.github.io/"}}</script>
+</head>
+<body>
+<a class="saltar" href="#contenido">Saltar al contenido</a>
+<header><div class="c"><nav aria-label="Principal">
+<a class="marca" href="/"><img src="/icono.svg" alt="" width="32" height="32">GF Analytics</a>
+<ul><li><a href="/#servicios">Servicios</a></li><li><a href="/plantillas/">Plantillas</a></li><li><a href="/guias/">Guías</a></li><li><a href="/#contacto">Contacto</a></li></ul>
+</nav></div></header>
+<main id="contenido"><div class="c">
+<nav class="migas" aria-label="Ruta"><a href="/">Inicio</a> › <a href="/guias/">Guías</a> › <span aria-current="page">Inventario de una pyme</span></nav><article class="texto"><h1>Cómo llevar el inventario de una pyme en Excel</h1>
+<p>Para una pyme con un solo local y unos cientos de productos, Excel alcanza para saber cuánto queda, qué hay que pedir y cuánta plata está detenida en la bodega. La clave es no escribir el stock a mano: se calcula a partir de los movimientos.</p>
+<p>Las fórmulas usan los nombres de Excel en español y punto y coma como separador. Si tu Excel usa coma, cámbiala.</p>
+
+<h2>Antes de empezar: ordena los productos</h2>
+<p>Haz un conteo físico y asigna un <strong>código único</strong> a cada producto. El código es lo que une todas las hojas, así que no debe repetirse ni cambiar. Uno corto y legible sirve, como <code>BEB-001</code>. Si vendes el mismo artículo en dos tamaños, son dos códigos.</p>
+
+<h2>Paso 1: la hoja Productos</h2>
+<p>Crea una hoja llamada <strong>Productos</strong> con estas columnas:</p>
+<div class="tabla"><table>
+<tr><th scope="col">Columna</th><th scope="col">Contenido</th></tr>
+<tr><td>A</td><td>Código</td></tr>
+<tr><td>B</td><td>Nombre</td></tr>
+<tr><td>C</td><td>Categoría</td></tr>
+<tr><td>D</td><td>Costo unitario</td></tr>
+<tr><td>E</td><td>Stock mínimo</td></tr>
+<tr><td>F</td><td>Stock inicial (el del conteo)</td></tr>
+<tr><td>G</td><td>Stock actual (fórmula)</td></tr>
+<tr><td>H</td><td>Estado (fórmula)</td></tr>
+<tr><td>I</td><td>Valor en stock (fórmula)</td></tr>
+</table></div>
+
+<h2>Paso 2: la hoja Movimientos</h2>
+<p>Crea una hoja <strong>Movimientos</strong> con <em>Fecha</em> (A), <em>Código</em> (B), <em>Tipo</em> (C) y <em>Cantidad</em> (D). En Tipo usa solo «Entrada» o «Salida» (puedes forzarlo con <em>Datos → Validación de datos → Lista</em>) y escribe la cantidad siempre positiva. No borres ni sobrescribas movimientos antiguos: si hubo un error o el conteo no cuadra, agrega un movimiento de ajuste. Así queda la historia.</p>
+
+<h2>Paso 3: calcula el stock actual</h2>
+<p>En <code>Productos!G2</code>:</p>
+<p>Pégala en la barra de fórmulas para que quede en una sola celda.</p>
+<pre><code>=F2
+ + SUMAR.SI.CONJUNTO(Movimientos!$D:$D; Movimientos!$B:$B; A2; Movimientos!$C:$C; "Entrada")
+ - SUMAR.SI.CONJUNTO(Movimientos!$D:$D; Movimientos!$B:$B; A2; Movimientos!$C:$C; "Salida")</code></pre>
+<p>En <code>H2</code>, el estado:</p>
+<pre><code>=SI(G2&lt;0; "NEGATIVO"; SI(G2=0; "SIN STOCK"; SI(G2&lt;E2; "BAJO MÍNIMO"; "OK")))</code></pre>
+<p>Un stock negativo significa que salió más de lo que había registrado: falta una entrada o hay un código mal digitado.</p>
+
+<h2>Paso 4: detecta errores de digitación</h2>
+<p>En la hoja Movimientos, agrega en <code>E2</code>:</p>
+<pre><code>=SI(B2=""; ""; SI(CONTAR.SI(Productos!$A:$A; B2)=0; "Código no existe"; ""))</code></pre>
+<p>Y en una columna libre de Productos, <code>=SI(CONTAR.SI($A:$A; A2)&gt;1; "CÓDIGO REPETIDO"; "")</code>. Estas dos columnas evitan la mayoría de las diferencias misteriosas.</p>
+
+<h2>Paso 5: fija un stock mínimo con criterio</h2>
+<p>Un punto de partida simple es: venta diaria promedio × días que demora el proveedor, más un colchón de seguridad. Si vendes 4 unidades al día y el proveedor tarda 5 días, necesitas 20 unidades para no quedarte corto; con un colchón de 2 días, el mínimo sería 28. Revísalo cuando cambie la temporada o el proveedor. No hace falta fijarlo con precisión para todos los productos desde el primer día: empieza por los que más se venden o los que, si faltan, hacen perder la venta completa, y completa el resto a medida que acumules historial de movimientos.</p>
+
+<h2>Paso 6: valoriza el inventario</h2>
+<p>En <code>I2</code> escribe <code>=MAX(G2; 0)*D2</code> y suma la columna. Ese total es el dinero detenido en mercadería, según el costo que tienes anotado hoy. No es costo promedio ni FIFO; para efectos contables, consulta con quien lleve tu contabilidad.</p>
+<p>Si ordenas por valor de mayor a menor verás que pocos productos suelen concentrar buena parte del dinero: conviene contarlos más seguido.</p>
+
+<h2>Un ejemplo de movimientos</h2>
+<p>El producto <code>BEB-001</code> parte con 40 unidades tras el conteo y tiene un mínimo de 24. Durante la semana entra una caja de 12 y salen 15 y 18 unidades. El stock actual es 40 + 12 − 15 − 18 = 19, y la planilla marca «BAJO MÍNIMO». Para volver al mínimo faltan 5, pero si el proveedor vende en cajas de 12, el pedido razonable es una caja.</p>
+
+<h2>Qué hacer cuando el conteo no coincide</h2>
+<p>Las diferencias son normales: mermas, productos vencidos, regalos, ventas no anotadas o errores de código. Si la planilla dice 19 y en la estantería hay 17, no corrijas el stock inicial. Registra una salida de 2 unidades. Conviene agregar una columna de motivo (F) en Movimientos (venta, merma, ajuste de conteo) para saber, después de unos meses, por dónde se está perdiendo mercadería.</p>
+<p>Del mismo modo, una devolución de un cliente es una entrada, y un producto dañado que devuelves al proveedor es una salida. Acordar estas reglas con quienes registran evita que cada persona invente la suya.</p>
+
+<h2>Rutina recomendada</h2>
+<ul>
+<li>Registra entradas y salidas el mismo día.</li>
+<li>Una vez por semana revisa los productos bajo mínimo y arma el pedido.</li>
+<li>Una vez al mes cuenta físicamente una parte de la bodega y ajusta diferencias.</li>
+<li>Guarda una copia de respaldo del archivo.</li>
+</ul>
+<p>Cuando haya varias bodegas, muchas personas registrando a la vez o ventas integradas con un punto de venta, probablemente conviene un sistema de inventario en vez de una planilla.</p>
+
+<h2>Si prefieres partir con la planilla hecha</h2>
+<p>La <a href="/plantillas/inventario-excel/">plantilla de inventario en Excel para pymes</a> trae el stock automático, las alertas, la lista de reposición y la valorización para hasta 300 productos y 2.000 movimientos, sin macros. Para los presupuestos a clientes está el <a href="/plantillas/formato-cotizacion-excel/">formato de cotización en Excel</a>, y para ver las ventas en un tablero, la <a href="/plantillas/dashboard-power-bi-ventas/">plantilla Power BI de ventas</a>.</p>
+</article>
+</div></main>
+<footer><div class="c">
+<p>© 2026 GF Analytics · Santiago, Chile · trabajo remoto y por escrito.</p>
+<p><a href="mailto:gf.freelance.1@gmail.com">gf.freelance.1@gmail.com</a> · <a href="https://es.fiverr.com/gfanalytics">Fiverr</a> · <a href="https://github.com/gffreelance1-code/portafolio-datos">Portafolio en GitHub</a></p>
+</div></footer>
+</body>
+</html>

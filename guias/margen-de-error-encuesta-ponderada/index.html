@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Margen de error de una encuesta ponderada: cómo calcularlo</title>
+<meta name="description" content="Tamaño efectivo de Kish, efecto de diseño y margen de error con pesos, con un ejemplo numérico y las fórmulas para Excel.">
+<link rel="canonical" href="https://gffreelance1-code.github.io/guias/margen-de-error-encuesta-ponderada/">
+<meta property="og:type" content="article"><meta property="og:site_name" content="GF Analytics"><meta property="og:locale" content="es_CL"><meta property="og:title" content="Margen de error de una encuesta ponderada: cómo calcularlo"><meta property="og:description" content="Tamaño efectivo de Kish, efecto de diseño y margen de error con pesos, con un ejemplo numérico y las fórmulas para Excel."><meta property="og:url" content="https://gffreelance1-code.github.io/guias/margen-de-error-encuesta-ponderada/"><meta property="og:image" content="https://gffreelance1-code.github.io/img/og.png"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/icono.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/estilo.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Inicio", "item": "https://gffreelance1-code.github.io/"}, {"@type": "ListItem", "position": 2, "name": "Guías", "item": "https://gffreelance1-code.github.io/guias/"}, {"@type": "ListItem", "position": 3, "name": "Margen de error", "item": "https://gffreelance1-code.github.io/guias/margen-de-error-encuesta-ponderada/"}]}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Cómo calcular el margen de error de una encuesta con ponderación", "description": "Tamaño efectivo de Kish, efecto de diseño y margen de error con pesos, con un ejemplo numérico y las fórmulas para Excel.", "datePublished": "2026-12-23", "inLanguage": "es", "mainEntityOfPage": "https://gffreelance1-code.github.io/guias/margen-de-error-encuesta-ponderada/", "image": "https://gffreelance1-code.github.io/img/og.png", "author": {"@type": "Organization", "name": "GF Analytics", "url": "https://gffreelance1-code.github.io/"}, "publisher": {"@type": "Organization", "name": "GF Analytics", "url": "https://gffreelance1-code.github.io/"}}</script>
+</head>
+<body>
+<a class="saltar" href="#contenido">Saltar al contenido</a>
+<header><div class="c"><nav aria-label="Principal">
+<a class="marca" href="/"><img src="/icono.svg" alt="" width="32" height="32">GF Analytics</a>
+<ul><li><a href="/#servicios">Servicios</a></li><li><a href="/plantillas/">Plantillas</a></li><li><a href="/guias/">Guías</a></li><li><a href="/#contacto">Contacto</a></li></ul>
+</nav></div></header>
+<main id="contenido"><div class="c">
+<nav class="migas" aria-label="Ruta"><a href="/">Inicio</a> › <a href="/guias/">Guías</a> › <span aria-current="page">Margen de error</span></nav><article class="texto"><h1>Cómo calcular el margen de error de una encuesta con ponderación</h1>
+<p>Es habitual informar «margen de error ±3,1 % con 1.000 casos». Esa cifra supone una muestra aleatoria simple y sin ponderar. Cuando se aplican pesos para corregir la composición de la muestra, la precisión cambia, casi siempre a peor. Esta guía muestra cómo calcularlo, con un ejemplo que puedes repetir en Excel.</p>
+
+<h2>El margen de error clásico</h2>
+<p>Para una proporción <em>p</em> estimada con <em>n</em> casos de una muestra aleatoria simple, con 95 % de confianza:</p>
+<pre><code>ME = 1,96 × √( p × (1 − p) / n )</code></pre>
+<p>El valor más conservador se obtiene con p = 0,5. Con n = 1.000 da unos 3,1 puntos porcentuales.</p>
+
+<h2>Por qué se pondera</h2>
+<p>Supongamos una encuesta de 1.000 personas en que respondieron muchas más personas mayores que las que hay en la población. Estos son datos inventados para el ejemplo:</p>
+<div class="tabla"><table>
+<tr><th scope="col">Edad</th><th scope="col">Población</th><th scope="col">Respuestas</th><th scope="col">Aprueba</th><th scope="col">Peso</th></tr>
+<tr><td>18 a 34</td><td>30 %</td><td>120</td><td>70 %</td><td>2,50</td></tr>
+<tr><td>35 a 54</td><td>36 %</td><td>360</td><td>50 %</td><td>1,00</td></tr>
+<tr><td>55 o más</td><td>34 %</td><td>520</td><td>30 %</td><td>0,65</td></tr>
+</table></div>
+<p>El peso de cada grupo es su proporción en la población dividida por su proporción en la muestra. Para los más jóvenes: 30 % / 12 % = 2,5. La tabla redondea; en la planilla usa los pesos sin redondear (el último es 34/52).</p>
+<p>Sin ponderar, la aprobación es 42,0 %. Ponderada es 49,2 %. La diferencia de 7,2 puntos viene solo de la composición por edad, y es mayor que el margen de error que se habría publicado.</p>
+
+<h2>El tamaño efectivo de la muestra</h2>
+<p>Con pesos desiguales, cada respuesta no aporta la misma información. Una aproximación muy usada, propuesta por Leslie Kish, es el <strong>tamaño efectivo</strong>:</p>
+<pre><code>n_ef = (suma de los pesos)² / (suma de los pesos al cuadrado)</code></pre>
+<p>En el ejemplo, los pesos suman 1.000 y la suma de sus cuadrados es cercana a 1.332, por lo que n_ef ≈ 751. Las 1.000 entrevistas rinden, en precisión, como unas 751. El cociente n / n_ef, aquí 1,33, se llama efecto de diseño por ponderación.</p>
+
+<h2>El margen de error ponderado</h2>
+<p>Se usa la proporción ponderada y el tamaño efectivo:</p>
+<pre><code>ME = 1,96 × √( 0,492 × 0,508 / 751 ) ≈ 0,036</code></pre>
+<p>Es decir, ±3,6 puntos en vez de los ±3,1 que daría usar los 1.000 casos. El resultado correcto para informar sería: aprobación de 49,2 %, con un margen aproximado de ±3,6 puntos (95 % de confianza).</p>
+
+<h2>Cómo hacerlo en Excel</h2>
+<p>Con una fila por persona, el peso en la columna A y la respuesta en la columna B (1 si aprueba, 0 si no), filas 2 a 1001:</p>
+<ul>
+<li>Proporción ponderada: <code>=SUMAPRODUCTO(A2:A1001; B2:B1001)/SUMA(A2:A1001)</code></li>
+<li>Tamaño efectivo: <code>=SUMA(A2:A1001)^2/SUMA.CUADRADOS(A2:A1001)</code></li>
+<li>Margen de error, con la proporción en D1 y el tamaño efectivo en D2: <code>=1,96*RAIZ(D1*(1-D1)/D2)</code></li>
+</ul>
+<p>Si tu Excel usa coma como separador de argumentos y punto decimal, ajusta las fórmulas.</p>
+
+<h2>Subgrupos: cuidado con los casos pocos</h2>
+<p>El margen del total no sirve para los subgrupos. Cada segmento tiene su propio tamaño efectivo. Con 120 casos y una proporción cercana a 50 %, el margen ronda los ±9 puntos, así que una diferencia de 5 puntos entre dos grupos pequeños puede ser ruido. Conviene revisar también el coeficiente de variación (error estándar dividido por la estimación) y marcar las cifras poco confiables antes de publicarlas.</p>
+
+<h2>Cómo informarlo</h2>
+<p>Una cifra publicable va acompañada de cómo se obtuvo. Como mínimo indica: quiénes forman la población, cómo se seleccionó la muestra, fechas de campo, número de casos, variables usadas para ponderar y su fuente, tamaño efectivo y margen de error con su nivel de confianza. Por ejemplo: «1.000 casos; ponderado por edad según la población de referencia; tamaño efectivo aproximado de 751; margen de ±3,6 puntos al 95 %».</p>
+<p>Si los pesos son muy grandes para algunas personas (unas pocas respuestas representan a muchísimas), el tamaño efectivo cae con fuerza. Recortar pesos extremos reduce la varianza, pero puede devolver parte del sesgo, así que la regla de recorte también debe declararse.</p>
+
+<h2>Lo que esta aproximación no cubre</h2>
+<ul>
+<li><strong>Varias variables a la vez:</strong> si ajustas por sexo, edad y región y solo conoces cada total por separado, se usa raking (ajuste iterativo de pesos).</li>
+<li><strong>Estratos y conglomerados:</strong> si la muestra se eligió por manzanas, colegios o empresas, hay que usar métodos de diseño complejo, por ejemplo el paquete <code>survey</code> de R. La fórmula de arriba puede subestimar o sobrestimar el error.</li>
+<li><strong>Muestras no probabilísticas:</strong> en paneles voluntarios o encuestas en redes sociales, el margen de error no tiene la interpretación habitual.</li>
+<li><strong>Sesgos que los pesos no corrigen:</strong> si quienes responden opinan distinto incluso dentro del mismo grupo de edad, el sesgo se mantiene.</li>
+</ul>
+
+<h2>Si quieres tenerlo resuelto</h2>
+<p>La <a href="/plantillas/ponderacion-de-encuestas/">plantilla de ponderación de encuestas</a> aplica raking y entrega error estándar (por linealización, algo distinto de la aproximación de Kish), intervalo, CV y una marca de confiabilidad, en Excel, Python y R. Para diseños muestrales complejos, <a href="/#contacto">pide una cotización por escrito</a>.</p>
+</article>
+</div></main>
+<footer><div class="c">
+<p>© 2026 GF Analytics · Santiago, Chile · trabajo remoto y por escrito.</p>
+<p><a href="mailto:gf.freelance.1@gmail.com">gf.freelance.1@gmail.com</a> · <a href="https://es.fiverr.com/gfanalytics">Fiverr</a> · <a href="https://github.com/gffreelance1-code/portafolio-datos">Portafolio en GitHub</a></p>
+</div></footer>
+</body>
+</html>

@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cómo controlar gastos del hogar en Excel paso a paso</title>
+<meta name="description" content="Arma desde cero un presupuesto familiar en Excel: categorías, registro de gastos, fórmulas para comparar con lo real y una rutina para sostenerlo.">
+<link rel="canonical" href="https://gffreelance1-code.github.io/guias/controlar-gastos-del-hogar-excel/">
+<meta property="og:type" content="article"><meta property="og:site_name" content="GF Analytics"><meta property="og:locale" content="es_CL"><meta property="og:title" content="Cómo controlar gastos del hogar en Excel paso a paso"><meta property="og:description" content="Arma desde cero un presupuesto familiar en Excel: categorías, registro de gastos, fórmulas para comparar con lo real y una rutina para sostenerlo."><meta property="og:url" content="https://gffreelance1-code.github.io/guias/controlar-gastos-del-hogar-excel/"><meta property="og:image" content="https://gffreelance1-code.github.io/img/og.png"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/icono.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/estilo.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Inicio", "item": "https://gffreelance1-code.github.io/"}, {"@type": "ListItem", "position": 2, "name": "Guías", "item": "https://gffreelance1-code.github.io/guias/"}, {"@type": "ListItem", "position": 3, "name": "Gastos del hogar", "item": "https://gffreelance1-code.github.io/guias/controlar-gastos-del-hogar-excel/"}]}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Cómo controlar los gastos del hogar en Excel paso a paso", "description": "Arma desde cero un presupuesto familiar en Excel: categorías, registro de gastos, fórmulas para comparar con lo real y una rutina para sostenerlo.", "datePublished": "2026-12-23", "inLanguage": "es", "mainEntityOfPage": "https://gffreelance1-code.github.io/guias/controlar-gastos-del-hogar-excel/", "image": "https://gffreelance1-code.github.io/img/og.png", "author": {"@type": "Organization", "name": "GF Analytics", "url": "https://gffreelance1-code.github.io/"}, "publisher": {"@type": "Organization", "name": "GF Analytics", "url": "https://gffreelance1-code.github.io/"}}</script>
+</head>
+<body>
+<a class="saltar" href="#contenido">Saltar al contenido</a>
+<header><div class="c"><nav aria-label="Principal">
+<a class="marca" href="/"><img src="/icono.svg" alt="" width="32" height="32">GF Analytics</a>
+<ul><li><a href="/#servicios">Servicios</a></li><li><a href="/plantillas/">Plantillas</a></li><li><a href="/guias/">Guías</a></li><li><a href="/#contacto">Contacto</a></li></ul>
+</nav></div></header>
+<main id="contenido"><div class="c">
+<nav class="migas" aria-label="Ruta"><a href="/">Inicio</a> › <a href="/guias/">Guías</a> › <span aria-current="page">Gastos del hogar</span></nav><article class="texto"><h1>Cómo controlar los gastos del hogar en Excel paso a paso</h1>
+<p>Controlar los gastos del hogar no requiere una aplicación: basta una planilla con tres partes (lo que planeas gastar, lo que gastas y la comparación entre ambos) y unos minutos a la semana. En esta guía la armas desde cero en Excel.</p>
+<p>Las fórmulas usan los nombres de Excel en español y punto y coma como separador, lo habitual en Chile. Si tu Excel usa coma para separar argumentos, cámbiala.</p>
+
+<h2>Paso 1: mira tu último mes</h2>
+<p>Antes de poner metas, junta los movimientos del último mes: cartola del banco, estado de la tarjeta y los gastos en efectivo que recuerdes. El objetivo no es la exactitud, sino saber en qué se va la plata. Sin esa base, el presupuesto termina siendo una lista de deseos.</p>
+
+<h2>Paso 2: define pocas categorías</h2>
+<p>Con 8 a 12 categorías suele bastar. Por ejemplo: arriendo o dividendo, supermercado y feria, cuentas (luz, agua, gas), internet y teléfono, transporte, salud, educación, comidas fuera, entretenimiento, ropa, deudas y otros. Una regla útil: si una categoría no cambia ninguna decisión tuya, júntala con otra. Y si «otros» crece demasiado, sepárala.</p>
+
+<h2>Paso 3: arma la hoja Presupuesto</h2>
+<p>Crea una hoja llamada <strong>Presupuesto</strong> con dos columnas: <em>Categoría</em> (columna A) y <em>Monto mensual</em> (columna B). Escribe una categoría por fila desde la fila 2. Con 12 categorías (filas 2 a 13), escribe el total en B14 con <code>=SUMA(B2:B13)</code> y compáralo con tu ingreso mensual. Si el total es mayor que el ingreso, el ajuste hay que hacerlo ahora, en el papel, y no en la tarjeta de crédito.</p>
+
+<h2>Paso 4: arma la hoja Gastos</h2>
+<p>Crea otra hoja llamada <strong>Gastos</strong> con estas columnas: <em>Fecha</em> (A), <em>Categoría</em> (B), <em>Descripción</em> (C), <em>Medio de pago</em> (D) y <em>Monto</em> (E). Una fila por gasto, sin filas de subtotales ni celdas combinadas.</p>
+<p>Para que las categorías se escriban siempre igual, selecciona la columna B, entra en <em>Datos → Validación de datos</em>, elige «Lista» y marca como origen las categorías de la hoja Presupuesto (sin la fila del total). Así evitas que «Supermercado» y «supermercado » (con un espacio) se cuenten por separado.</p>
+
+<h2>Paso 5: compara presupuesto y gasto real</h2>
+<p>Crea una tercera hoja llamada <strong>Mes</strong>. En <code>B1</code> escribe el primer día del mes que quieres revisar, por ejemplo 01-01-2027. Desde la fila 3 copia las categorías en la columna A y escribe estas fórmulas en la fila 3 (columnas B a E):</p>
+<ul>
+<li>Presupuesto (columna B): <code>=Presupuesto!B2</code></li>
+<li>Gasto real (columna C):</li>
+</ul>
+<p>Si copias una fórmula de varias líneas, pégala en la barra de fórmulas para que quede en una sola celda.</p>
+<pre><code>=SUMAR.SI.CONJUNTO(Gastos!$E:$E; Gastos!$B:$B; A3;
+  Gastos!$A:$A; "&gt;="&amp;$B$1;
+  Gastos!$A:$A; "&lt;"&amp;FECHA.MES($B$1; 1))</code></pre>
+<ul>
+<li>Disponible (columna D): <code>=B3-C3</code></li>
+<li>Estado (columna E): <code>=SI(C3&gt;B3; "EXCEDIDO"; SI(Y(B3&gt;0; C3&gt;=0,9*B3); "AL LÍMITE"; "OK"))</code></li>
+</ul>
+<p>Copia las fórmulas hacia abajo. Para cambiar de mes solo editas <code>B1</code>. Con formato condicional puedes pintar de rojo las filas excedidas y de amarillo las que están al límite.</p>
+
+<h2>Paso 6: crea una rutina</h2>
+<p>La planilla falla casi siempre por abandono, no por las fórmulas. Funciona mejor fijar un momento: por ejemplo, 10 minutos cada domingo para pegar los movimientos de la semana. A mitad de mes mira la columna de estado; si una categoría ya está al límite, todavía puedes corregir.</p>
+
+<h2>Paso 7: revisa el año</h2>
+<p>Después de tres o cuatro meses vale la pena ver la tendencia. Suma cada categoría por mes y busca dos cosas: gastos que suben sin que lo hayas decidido y gastos anuales (permiso de circulación, matrículas, seguros) que conviene repartir como un ahorro mensual, para que no descuadren el mes en que llegan.</p>
+
+<h2>Un ejemplo con números</h2>
+<p>Imagina un presupuesto de 320.000 en supermercado y 80.000 en comidas fuera. El día 20 llevas 250.000 y 76.000. En supermercado llevas 78 % (250.000 de 320.000) y el estado sigue en «OK». En comidas fuera vas en 95 %: la planilla marca «AL LÍMITE» y, en un mes de 30 días, quedan diez con 4.000 disponibles. Esa es la utilidad de revisar antes de fin de mes: todavía puedes decidir cocinar en casa esa semana o mover plata desde otra categoría que venga holgada.</p>
+<p>Si una categoría se excede tres meses seguidos, probablemente el problema no es la disciplina sino la meta. Sube ese monto y compénsalo bajando otro, para que el total siga cabiendo en el ingreso.</p>
+
+<h2>Cómo pasar la cartola sin escribir todo a mano</h2>
+<p>Muchos bancos permiten descargar los movimientos en Excel o CSV. Pega las columnas de fecha, descripción y monto como valores en la hoja Gastos y completa solo la categoría. Antes de pegar, borra los abonos y los traspasos entre tus propias cuentas, porque no son gastos. Revisa también que los montos queden como números y no como texto: si <code>=SUMA</code> sobre la columna da cero, ese es el problema.</p>
+
+<h2>Errores frecuentes</h2>
+<ul>
+<li><strong>Contar dos veces la tarjeta de crédito:</strong> anota cada compra cuando la haces o el pago del estado de cuenta, pero no ambos.</li>
+<li><strong>Mezclar ahorro con gasto:</strong> si ahorras, crea una categoría propia para que se vea.</li>
+<li><strong>Presupuestar sin holgura:</strong> deja un monto para imprevistos.</li>
+<li><strong>Fechas escritas como texto:</strong> si un gasto no aparece en el mes, revisa que la fecha esté reconocida como fecha.</li>
+</ul>
+
+<h2>Si prefieres partir con la planilla hecha</h2>
+<p>La <a href="/plantillas/control-gastos-excel/">plantilla de control de gastos del hogar en Excel</a> ya trae el presupuesto, el registro de gastos, la vista mensual con estados y el resumen anual con gráfico, sin macros. Si además tienes un negocio pequeño, el <a href="/plantillas/flujo-de-caja-excel/">tablero de flujo de caja</a> proyecta el saldo a 12 meses.</p>
+<p>Esta guía es informativa y no constituye asesoría financiera.</p>
+</article>
+</div></main>
+<footer><div class="c">
+<p>© 2026 GF Analytics · Santiago, Chile · trabajo remoto y por escrito.</p>
+<p><a href="mailto:gf.freelance.1@gmail.com">gf.freelance.1@gmail.com</a> · <a href="https://es.fiverr.com/gfanalytics">Fiverr</a> · <a href="https://github.com/gffreelance1-code/portafolio-datos">Portafolio en GitHub</a></p>
+</div></footer>
+</body>
+</html>
