@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Calculadora de tamaño de muestra y margen de error</title>
+<meta name="description" content="Calcula gratis el tamaño de muestra para una proporción, con población finita y tasa de respuesta, o el margen de error dado n.">
+<link rel="canonical" href="https://gffreelance1-code.github.io/herramientas/tamano-de-muestra/">
+<meta property="og:type" content="website"><meta property="og:site_name" content="GF Analytics"><meta property="og:locale" content="es_CL"><meta property="og:title" content="Calculadora de tamaño de muestra y margen de error"><meta property="og:description" content="Calcula gratis el tamaño de muestra para una proporción, con población finita y tasa de respuesta, o el margen de error dado n."><meta property="og:url" content="https://gffreelance1-code.github.io/herramientas/tamano-de-muestra/"><meta property="og:image" content="https://gffreelance1-code.github.io/img/og.png"><meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0b1326">
+<link rel="icon" href="/icono.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/estilo.css">
+<script src="/app.js" defer></script>
+<script src="/calculos.js" defer></script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Inicio", "item": "https://gffreelance1-code.github.io/"}, {"@type": "ListItem", "position": 2, "name": "Herramientas", "item": "https://gffreelance1-code.github.io/herramientas/"}, {"@type": "ListItem", "position": 3, "name": "Tamaño de muestra", "item": "https://gffreelance1-code.github.io/herramientas/tamano-de-muestra/"}]}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Calculadora de tamaño de muestra y margen de error", "description": "Calcula gratis el tamaño de muestra para una proporción, con población finita y tasa de respuesta, o el margen de error dado n.", "url": "https://gffreelance1-code.github.io/herramientas/tamano-de-muestra/", "applicationCategory": "BusinessApplication", "operatingSystem": "Web", "inLanguage": "es", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "¿Qué proporción esperada pongo si no la sé?", "acceptedAnswer": {"@type": "Answer", "text": "50 %. Es el valor que pide la muestra más grande, así que no te quedas corto."}}, {"@type": "Question", "name": "¿Importa el tamaño de la población?", "acceptedAnswer": {"@type": "Answer", "text": "Importa cuando la muestra es una parte apreciable de ella. Con poblaciones muy grandes casi no cambia el resultado."}}, {"@type": "Question", "name": "¿Sirve para encuestas en redes sociales?", "acceptedAnswer": {"@type": "Answer", "text": "El número se puede calcular, pero en una muestra de voluntarios el margen de error no tiene la interpretación habitual."}}]}</script>
+</head>
+<body>
+<a class="saltar" href="#contenido">Saltar al contenido</a>
+<header class="cab"><nav class="c" aria-label="Principal">
+<a class="marca" href="/"><img src="/icono.svg" alt="" width="30" height="30">GF Analytics</a>
+<ul><li><a href="/#servicios">Servicios</a></li><li><a href="/consultoria-pymes/">Pymes</a></li><li><a href="/consultoria-empresas/">Empresas</a></li><li><a href="/herramientas/">Herramientas</a></li><li><a href="/plantillas/">Plantillas</a></li><li><a href="/#portafolio">Portafolio</a></li><li><a href="/guias/">Guías</a></li><li><a href="/#contacto">Contacto</a></li></ul>
+<a class="cta" href="mailto:gf.freelance.1@gmail.com?subject=Cotizaci%C3%B3n&amp;body=Qu%C3%A9%20necesito%3A%0A%0APara%20cu%C3%A1ndo%3A%0A%0AArchivos%20o%20datos%20con%20los%20que%20cuento%20%28sin%20adjuntar%20datos%20personales%20ni%20confidenciales%29%3A%0A">Cotizar</a>
+</nav></header>
+<main id="contenido">
+<div class="c interior">
+<nav class="migas" aria-label="Ruta"><a href="/">Inicio</a> › <a href="/herramientas/">Herramientas</a> › <span aria-current="page">Tamaño de muestra</span></nav><article class="articulo"><h1>Calculadora de tamaño de muestra y margen de error</h1>
+<p class="entrada">Para encuestas que estiman un porcentaje: cuántas respuestas necesitas y cuántas invitaciones enviar. El cálculo se hace en tu navegador; no se envía ningún dato.</p><noscript><p><strong>La calculadora necesita JavaScript.</strong> Las fórmulas están explicadas más abajo.</p></noscript><form class="calc" data-calculo="tamano" aria-label="Tamaño de muestra" hidden><h2>Tamaño de muestra</h2><div class="campos"><label>Nivel de confianza<select name="conf"><option value="90">90 %</option><option value="95" selected>95 %</option><option value="99">99 %</option></select></label><label>Margen de error (± puntos)<input type="number" inputmode="decimal" name="e" value="5" min="0.1" max="50" step="any" required></label><label>Proporción esperada (%)<input type="number" inputmode="decimal" name="p" value="50" min="1" max="99" step="any" required></label><label>Población (opcional)<input type="number" inputmode="decimal" name="N" min="2" step="1" placeholder="vacío si es muy grande"></label><label>Tasa de respuesta esperada (%)<input type="number" inputmode="decimal" name="r" value="100" min="1" max="100" step="any" required></label></div><output aria-live="polite"></output></form><form class="calc" data-calculo="margen" aria-label="Margen de error dado n" hidden><h2>Margen de error dado n</h2><div class="campos"><label>Nivel de confianza<select name="conf"><option value="90">90 %</option><option value="95" selected>95 %</option><option value="99">99 %</option></select></label><label>Respuestas obtenidas (n)<input type="number" inputmode="decimal" name="n" value="400" min="1" step="1" required></label><label>Proporción observada (%)<input type="number" inputmode="decimal" name="p" value="50" min="1" max="99" step="any" required></label><label>Población (opcional)<input type="number" inputmode="decimal" name="N" min="2" step="1" placeholder="vacío si es muy grande"></label></div><output aria-live="polite"></output></form>
+<h2>Fórmulas</h2>
+<p>Para una proporción <em>p</em>, con margen de error <em>e</em> (en tanto por uno) y el valor <em>z</em> del nivel de confianza (1,645 para 90 %, 1,960 para 95 %, 2,576 para 99 %):</p>
+<pre><code>n₀ = z² × p × (1 − p) / e²</code></pre>
+<p>Si la población <em>N</em> es finita y conocida, se corrige:</p>
+<pre><code>n = n₀ / (1 + (n₀ − 1) / N)</code></pre>
+<p>El resultado se redondea hacia arriba. Como no todos responden:</p>
+<pre><code>invitaciones = n / tasa de respuesta</code></pre>
+<p>El margen de error de una muestra ya obtenida es la operación inversa:</p>
+<pre><code>e = z × √( p × (1 − p) / n ) × √( (N − n) / (N − 1) )</code></pre>
+<p>El último factor es la corrección por población finita; se omite si N es muy grande.</p>
+
+<h2>Ejemplo</h2>
+<p>Una empresa quiere saber qué porcentaje de sus 2.000 clientes usaría un servicio nuevo, con ±5 puntos y 95 % de confianza. Sin información previa usa p = 50 %, el caso que más muestra exige.</p>
+<ul>
+<li>n₀ = 1,96² × 0,5 × 0,5 / 0,05² = 384,1</li>
+<li>n = 384,1 / (1 + 383,1 / 2.000) = 322,3, que se redondea a <strong>323 respuestas</strong>.</li>
+<li>Si espera que responda el 20 %, debe invitar a 323 / 0,20 = <strong>1.615 clientes</strong>.</li>
+</ul>
+
+<h2>Supuestos y límites</h2>
+<ul>
+<li>Muestra aleatoria simple. Con estratos, conglomerados o ponderación el tamaño cambia; mira <a href="/guias/margen-de-error-encuesta-ponderada/">el margen de error con ponderación</a>.</li>
+<li>La no respuesta no es solo un problema de cantidad: si quienes no contestan opinan distinto, invitar a más personas no quita el sesgo.</li>
+<li>Usa la aproximación normal, poco fiable con muestras muy chicas o proporciones cercanas a 0 % o 100 %.</li>
+<li>El margen del total no vale para los subgrupos: cada uno necesita su propia muestra.</li>
+</ul>
+<h2>Preguntas frecuentes</h2>
+<h3>¿Qué proporción esperada pongo si no la sé?</h3><p>50 %. Es el valor que pide la muestra más grande, así que no te quedas corto.</p><h3>¿Importa el tamaño de la población?</h3><p>Importa cuando la muestra es una parte apreciable de ella. Con poblaciones muy grandes casi no cambia el resultado.</p><h3>¿Sirve para encuestas en redes sociales?</h3><p>El número se puede calcular, pero en una muestra de voluntarios el margen de error no tiene la interpretación habitual.</p>
+<div class="medida">
+<h2>¿Necesitas diseñar o analizar una encuesta?</h2>
+<p>Diseño muestral, factores de expansión, calibración y errores de estimación, con cotización escrita. Cotiza gratis por correo, respuesta en 24 horas hábiles; el plazo se cuenta desde la contratación.</p>
+<p><a class="boton" href="mailto:gf.freelance.1@gmail.com?subject=Cotizaci%C3%B3n%3A%20encuestas%20y%20estad%C3%ADstica">Cotizar por correo</a></p>
+</div>
+<h2>Sigue leyendo</h2>
+<ul><li><a href="/guias/nps-margen-de-error/">Guía: NPS y su margen de error</a></li><li><a href="/herramientas/nps/">Calculadora de NPS</a></li><li><a href="/plantillas/ponderacion-de-encuestas/">Plantilla de ponderación de encuestas</a></li><li><a href="/consultoria-empresas/">Consultoría para empresas</a></li></ul>
+</article>
+</div>
+</main>
+<footer class="pie-sitio"><div class="c">
+<p>© 2026 GF Analytics · Santiago, Chile · trabajo remoto y por escrito.</p>
+<p><a href="/consultoria-pymes/">Consultoría para pymes</a> · <a href="/consultoria-empresas/">Consultoría para medianas y grandes empresas</a></p>
+<p><a href="mailto:gf.freelance.1@gmail.com">gf.freelance.1@gmail.com</a> · <a href="https://es.fiverr.com/gfanalytics">Fiverr</a> · <a href="https://www.malt.com/profile/guillermofigueroa">Malt</a> · <a href="https://contra.com/guillermo_figueroa_e8ovhxcw">Contra</a> · <a href="https://github.com/gffreelance1-code/portafolio-datos">Portafolio en GitHub</a></p>
+</div></footer>
+</body>
+</html>

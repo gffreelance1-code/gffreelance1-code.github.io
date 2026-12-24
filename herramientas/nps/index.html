@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Calculadora de NPS con margen de error e intervalo</title>
+<meta name="description" content="Calcula el NPS desde los conteos de promotores, pasivos y detractores, con margen de error e intervalo de confianza. Gratis.">
+<link rel="canonical" href="https://gffreelance1-code.github.io/herramientas/nps/">
+<meta property="og:type" content="website"><meta property="og:site_name" content="GF Analytics"><meta property="og:locale" content="es_CL"><meta property="og:title" content="Calculadora de NPS con margen de error e intervalo"><meta property="og:description" content="Calcula el NPS desde los conteos de promotores, pasivos y detractores, con margen de error e intervalo de confianza. Gratis."><meta property="og:url" content="https://gffreelance1-code.github.io/herramientas/nps/"><meta property="og:image" content="https://gffreelance1-code.github.io/img/og.png"><meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0b1326">
+<link rel="icon" href="/icono.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/estilo.css">
+<script src="/app.js" defer></script>
+<script src="/calculos.js" defer></script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Inicio", "item": "https://gffreelance1-code.github.io/"}, {"@type": "ListItem", "position": 2, "name": "Herramientas", "item": "https://gffreelance1-code.github.io/herramientas/"}, {"@type": "ListItem", "position": 3, "name": "NPS con intervalo", "item": "https://gffreelance1-code.github.io/herramientas/nps/"}]}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Calculadora de NPS con intervalo de confianza", "description": "Calcula el NPS desde los conteos de promotores, pasivos y detractores, con margen de error e intervalo de confianza. Gratis.", "url": "https://gffreelance1-code.github.io/herramientas/nps/", "applicationCategory": "BusinessApplication", "operatingSystem": "Web", "inLanguage": "es", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "¿Los pasivos influyen en el resultado?", "acceptedAnswer": {"@type": "Answer", "text": "No suman ni restan, pero cuentan en el total, así que acercan el NPS a cero."}}, {"@type": "Question", "name": "¿El NPS es un porcentaje?", "acceptedAnswer": {"@type": "Answer", "text": "No. Es una diferencia de porcentajes y se informa en puntos, de −100 a +100."}}]}</script>
+</head>
+<body>
+<a class="saltar" href="#contenido">Saltar al contenido</a>
+<header class="cab"><nav class="c" aria-label="Principal">
+<a class="marca" href="/"><img src="/icono.svg" alt="" width="30" height="30">GF Analytics</a>
+<ul><li><a href="/#servicios">Servicios</a></li><li><a href="/consultoria-pymes/">Pymes</a></li><li><a href="/consultoria-empresas/">Empresas</a></li><li><a href="/herramientas/">Herramientas</a></li><li><a href="/plantillas/">Plantillas</a></li><li><a href="/#portafolio">Portafolio</a></li><li><a href="/guias/">Guías</a></li><li><a href="/#contacto">Contacto</a></li></ul>
+<a class="cta" href="mailto:gf.freelance.1@gmail.com?subject=Cotizaci%C3%B3n&amp;body=Qu%C3%A9%20necesito%3A%0A%0APara%20cu%C3%A1ndo%3A%0A%0AArchivos%20o%20datos%20con%20los%20que%20cuento%20%28sin%20adjuntar%20datos%20personales%20ni%20confidenciales%29%3A%0A">Cotizar</a>
+</nav></header>
+<main id="contenido">
+<div class="c interior">
+<nav class="migas" aria-label="Ruta"><a href="/">Inicio</a> › <a href="/herramientas/">Herramientas</a> › <span aria-current="page">NPS con intervalo</span></nav><article class="articulo"><h1>Calculadora de NPS con intervalo de confianza</h1>
+<p class="entrada">Escribe cuántos promotores, pasivos y detractores tienes y obtén el NPS con su incertidumbre. El cálculo se hace en tu navegador; no se envía ningún dato.</p><noscript><p><strong>La calculadora necesita JavaScript.</strong> Las fórmulas están explicadas más abajo.</p></noscript><form class="calc" data-calculo="nps" aria-label="Calcular NPS" hidden><h2>Calcular NPS</h2><div class="campos"><label>Nivel de confianza<select name="conf"><option value="90">90 %</option><option value="95" selected>95 %</option><option value="99">99 %</option></select></label><label>Promotores (notas 9 y 10)<input type="number" inputmode="decimal" name="prom" value="200" min="0" step="1" required></label><label>Pasivos (notas 7 y 8)<input type="number" inputmode="decimal" name="pas" value="120" min="0" step="1" required></label><label>Detractores (notas 0 a 6)<input type="number" inputmode="decimal" name="det" value="80" min="0" step="1" required></label></div><output aria-live="polite"></output></form>
+<h2>Fórmulas</h2>
+<p>Con <em>p</em> la proporción de promotores, <em>d</em> la de detractores y <em>n</em> el total de respuestas:</p>
+<pre><code>NPS = 100 × (p − d)
+margen = 100 × z × √( (p + d − (p − d)²) / n )
+intervalo = NPS ± margen</code></pre>
+<p>Es la aproximación normal para el promedio de una variable que vale +1, 0 o −1. El intervalo se recorta a −100 y +100.</p>
+
+<h2>Ejemplo</h2>
+<p>Con 200 promotores, 120 pasivos y 80 detractores: p = 0,50, d = 0,20 y NPS = 30. El margen al 95 % es 100 × 1,96 × √(0,61 / 400) = 7,7 puntos, así que el intervalo va de 22,3 a 37,7.</p>
+
+<h2>Límites</h2>
+<ul>
+<li>Supone una muestra aleatoria simple, sin ponderar.</li>
+<li>Con pocas respuestas, o menos de 5 promotores o detractores, el intervalo es solo orientativo.</li>
+<li>No mide el sesgo de quién decidió contestar.</li>
+<li>Para saber si dos mediciones difieren no basta mirar si los intervalos se cruzan: mira <a href="/guias/nps-margen-de-error/">cómo comparar dos mediciones</a>.</li>
+</ul>
+<h2>Preguntas frecuentes</h2>
+<h3>¿Los pasivos influyen en el resultado?</h3><p>No suman ni restan, pero cuentan en el total, así que acercan el NPS a cero.</p><h3>¿El NPS es un porcentaje?</h3><p>No. Es una diferencia de porcentajes y se informa en puntos, de −100 a +100.</p>
+<div class="medida">
+<h2>¿Quieres medir satisfacción en serio?</h2>
+<p>Cuestionario, muestra, ponderación y análisis de respuestas abiertas, con cotización escrita. Cotiza gratis por correo, respuesta en 24 horas hábiles; el plazo se cuenta desde la contratación.</p>
+<p><a class="boton" href="mailto:gf.freelance.1@gmail.com?subject=Cotizaci%C3%B3n%3A%20medici%C3%B3n%20de%20NPS">Cotizar por correo</a></p>
+</div>
+<h2>Sigue leyendo</h2>
+<ul><li><a href="/guias/nps-margen-de-error/">Guía: NPS y su margen de error</a></li><li><a href="/plantillas/encuesta-satisfaccion-nps-excel/">Plantilla de encuesta de satisfacción y NPS</a></li><li><a href="/herramientas/tamano-de-muestra/">Calculadora de tamaño de muestra</a></li><li><a href="/plantillas/ponderacion-de-encuestas/">Plantilla de ponderación de encuestas</a></li><li><a href="/consultoria-pymes/">Consultoría para pymes</a></li></ul>
+</article>
+</div>
+</main>
+<footer class="pie-sitio"><div class="c">
+<p>© 2026 GF Analytics · Santiago, Chile · trabajo remoto y por escrito.</p>
+<p><a href="/consultoria-pymes/">Consultoría para pymes</a> · <a href="/consultoria-empresas/">Consultoría para medianas y grandes empresas</a></p>
+<p><a href="mailto:gf.freelance.1@gmail.com">gf.freelance.1@gmail.com</a> · <a href="https://es.fiverr.com/gfanalytics">Fiverr</a> · <a href="https://www.malt.com/profile/guillermofigueroa">Malt</a> · <a href="https://contra.com/guillermo_figueroa_e8ovhxcw">Contra</a> · <a href="https://github.com/gffreelance1-code/portafolio-datos">Portafolio en GitHub</a></p>
+</div></footer>
+</body>
+</html>

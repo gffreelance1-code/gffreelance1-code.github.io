@@ -240,3 +240,18 @@ code{font-family:var(--mono);font-size:.9em}
   .js .rev.antes{opacity:1;transform:none}
 }
 @media print{.cab,.contacto .boton,input[type=range]{display:none}}
+
+/* llamado, confianza y calculadoras */
+.llamado{border-left:3px solid var(--verde);background:var(--panel);padding:10px 14px;margin:0 0 14px;font-size:.92rem;color:var(--suave)}
+.llamado strong{display:block;font-size:1.06rem;color:var(--tinta)}
+.medida{background:var(--panel);border:1px solid var(--linea);border-left:3px solid var(--azul);padding:20px 22px;margin:2em 0}
+.articulo .medida h2{border:0;padding:0;margin-top:0}
+.perfiles{display:flex;flex-wrap:wrap;gap:10px;padding:0;margin:0;list-style:none}
+.calc{background:var(--panel);border:1px solid var(--linea);border-top:3px solid var(--azul);border-radius:0 0 10px 10px;padding:clamp(16px,3vw,24px);margin:0 0 24px}
+.articulo .calc h2{border:0;padding:0;margin-top:0}
+.calc .campos{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));margin-bottom:16px}
+.calc label{display:flex;flex-direction:column;justify-content:flex-end;gap:4px;font-size:.92rem;font-weight:600}
+.calc input,.calc select{font:inherit;width:100%;min-height:44px;padding:8px 10px;border:1px solid var(--linea);border-radius:var(--r);background:var(--panel2);color:var(--tinta)}
+.calc input:user-invalid{border-color:var(--naranja)}
+.calc output{display:block;padding:14px 16px;background:var(--panel2);border-left:3px solid var(--verde)}
+.calc output b{font:700 1.35rem var(--mono)}

@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cómo calcular el punto de equilibrio en Excel</title>
+<meta name="description" content="Punto de equilibrio en Excel paso a paso: fórmula, ejemplo numérico, ganancia objetivo, cambios de precio y varios productos.">
+<link rel="canonical" href="https://gffreelance1-code.github.io/guias/punto-de-equilibrio-excel/">
+<meta property="og:type" content="article"><meta property="og:site_name" content="GF Analytics"><meta property="og:locale" content="es_CL"><meta property="og:title" content="Cómo calcular el punto de equilibrio en Excel"><meta property="og:description" content="Punto de equilibrio en Excel paso a paso: fórmula, ejemplo numérico, ganancia objetivo, cambios de precio y varios productos."><meta property="og:url" content="https://gffreelance1-code.github.io/guias/punto-de-equilibrio-excel/"><meta property="og:image" content="https://gffreelance1-code.github.io/img/og.png"><meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0b1326">
+<link rel="icon" href="/icono.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/estilo.css">
+<script src="/app.js" defer></script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Inicio", "item": "https://gffreelance1-code.github.io/"}, {"@type": "ListItem", "position": 2, "name": "Guías", "item": "https://gffreelance1-code.github.io/guias/"}, {"@type": "ListItem", "position": 3, "name": "Punto de equilibrio", "item": "https://gffreelance1-code.github.io/guias/punto-de-equilibrio-excel/"}]}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Cómo calcular el punto de equilibrio en Excel", "description": "Punto de equilibrio en Excel paso a paso: fórmula, ejemplo numérico, ganancia objetivo, cambios de precio y varios productos.", "datePublished": "2026-12-24", "inLanguage": "es", "mainEntityOfPage": "https://gffreelance1-code.github.io/guias/punto-de-equilibrio-excel/", "image": "https://gffreelance1-code.github.io/img/og.png", "author": {"@type": "Organization", "name": "GF Analytics", "url": "https://gffreelance1-code.github.io/"}, "publisher": {"@type": "Organization", "name": "GF Analytics", "url": "https://gffreelance1-code.github.io/"}}</script>
+</head>
+<body>
+<a class="saltar" href="#contenido">Saltar al contenido</a>
+<header class="cab"><nav class="c" aria-label="Principal">
+<a class="marca" href="/"><img src="/icono.svg" alt="" width="30" height="30">GF Analytics</a>
+<ul><li><a href="/#servicios">Servicios</a></li><li><a href="/consultoria-pymes/">Pymes</a></li><li><a href="/consultoria-empresas/">Empresas</a></li><li><a href="/herramientas/">Herramientas</a></li><li><a href="/plantillas/">Plantillas</a></li><li><a href="/#portafolio">Portafolio</a></li><li><a href="/guias/">Guías</a></li><li><a href="/#contacto">Contacto</a></li></ul>
+<a class="cta" href="mailto:gf.freelance.1@gmail.com?subject=Cotizaci%C3%B3n&amp;body=Qu%C3%A9%20necesito%3A%0A%0APara%20cu%C3%A1ndo%3A%0A%0AArchivos%20o%20datos%20con%20los%20que%20cuento%20%28sin%20adjuntar%20datos%20personales%20ni%20confidenciales%29%3A%0A">Cotizar</a>
+</nav></header>
+<main id="contenido">
+<div class="c interior">
+<nav class="migas" aria-label="Ruta"><a href="/">Inicio</a> › <a href="/guias/">Guías</a> › <span aria-current="page">Punto de equilibrio</span></nav><article class="articulo"><h1>Cómo calcular el punto de equilibrio en Excel</h1>
+<p>El punto de equilibrio es la venta con la que no ganas ni pierdes: lo que deja cada unidad alcanza justo para pagar los costos fijos. Sirve para saber si una meta de ventas es razonable antes de comprometer arriendo, sueldos o una inversión. En esta guía lo calculas en Excel con un ejemplo que puedes repetir.</p>
+<p>Las fórmulas usan los nombres de Excel en español y punto y coma como separador. Si tu Excel usa coma, cámbiala.</p>
+
+<h2>Los tres datos que necesitas</h2>
+<ul>
+<li><strong>Precio de venta unitario, sin IVA.</strong> El IVA que cobras no es ingreso tuyo, así que no entra en el cálculo.</li>
+<li><strong>Costo variable unitario:</strong> lo que gastas solo porque vendiste esa unidad: insumos, envase, comisión, despacho.</li>
+<li><strong>Costos fijos del mes:</strong> lo que pagas aunque no vendas nada: arriendo, sueldos fijos, servicios, software, contador.</li>
+</ul>
+<p>Si un costo tiene una parte fija y otra variable, sepáralo. La cuenta de la luz de un taller, por ejemplo, tiene un cargo base y un consumo que crece con la producción.</p>
+
+<h2>La fórmula</h2>
+<pre><code>contribución unitaria = precio − costo variable
+equilibrio (unidades) = costos fijos / contribución unitaria
+equilibrio (dinero)   = equilibrio (unidades) × precio</code></pre>
+
+<h2>Ejemplo con números</h2>
+<p>Un emprendimiento vende cajas de galletas a $4.500 sin IVA ($5.355 con IVA de 19 %). Cada caja cuesta $1.800 en ingredientes y envase, y los costos fijos son de $1.350.000 al mes. Las cifras son inventadas para el ejemplo.</p>
+<div class="tabla"><table>
+<tr><th scope="col">Dato</th><th scope="col">Celda</th><th scope="col">Valor</th></tr>
+<tr><td>Precio sin IVA</td><td>B1</td><td>4.500</td></tr>
+<tr><td>Costo variable unitario</td><td>B2</td><td>1.800</td></tr>
+<tr><td>Costos fijos del mes</td><td>B3</td><td>1.350.000</td></tr>
+<tr><td>Contribución unitaria</td><td>B4</td><td>2.700</td></tr>
+<tr><td>Equilibrio en cajas</td><td>B5</td><td>500</td></tr>
+<tr><td>Equilibrio en pesos</td><td>B6</td><td>2.250.000</td></tr>
+</table></div>
+<p>En Excel:</p>
+<pre><code>B4: =B1-B2
+B5: =SI(B4&gt;0; REDONDEAR.MAS(B3/B4; 0); "No se alcanza")
+B6: =SI(ESNUMERO(B5); B5*B1; "")</code></pre>
+<p>La condición evita un resultado sin sentido: si el precio no supera el costo variable, cada venta agranda la pérdida y ningún volumen la compensa. El redondeo hacia arriba se usa porque no se vende una fracción de caja.</p>
+
+<h2>Con una ganancia objetivo</h2>
+<p>Para saber cuánto vender y además ganar un monto, súmalo a los costos fijos. Si quieres $540.000 al mes: (1.350.000 + 540.000) / 2.700 = 700 cajas. Con la ganancia en <code>B7</code>:</p>
+<pre><code>=REDONDEAR.MAS((B3+B7)/B4; 0)</code></pre>
+
+<h2>Qué pasa si cambias el precio</h2>
+<p>Bajar el precio 10 % (a $4.050) reduce la contribución a $2.250 y sube el equilibrio a 600 cajas. Es decir, un descuento de 10 % obliga a vender 20 % más solo para quedar igual. Antes de hacer una promoción conviene mirar este número.</p>
+<p>Puedes armar la tabla completa con precios en una columna (A10 hacia abajo) y, al lado:</p>
+<pre><code>=SI(A10&gt;$B$2; REDONDEAR.MAS($B$3/(A10-$B$2); 0); "No se alcanza")</code></pre>
+
+<h2>Cuando vendes varios productos</h2>
+<p>Con más de un producto se usa la contribución ponderada por la mezcla de ventas. Supón que el 70 % de las unidades son cajas grandes (contribución $2.700) y el 30 % cajas chicas (precio $3.000, costo variable $1.800, contribución $1.200).</p>
+<pre><code>contribución ponderada = 0,7 × 2.700 + 0,3 × 1.200 = 2.250
+equilibrio = 1.350.000 / 2.250 = 600 unidades</code></pre>
+<p>Son 420 cajas grandes y 180 chicas. El resultado vale mientras la mezcla se mantenga: si empiezas a vender más cajas chicas, necesitarás más unidades. Con las proporciones en <code>C2:C3</code> y las contribuciones en <code>D2:D3</code> de otra hoja, la contribución ponderada es <code>=SUMAPRODUCTO(C2:C3; D2:D3)</code>.</p>
+
+<h2>Cómo saber si la cifra es realista</h2>
+<p>Divide el equilibrio mensual por los días que vendes. 500 cajas en 25 días son 20 cajas diarias. Compara eso con lo que vendes hoy y con lo que alcanzas a producir. Si el equilibrio supera tu capacidad, el problema es de precio, de costo o de gastos fijos, y vender más no lo resuelve.</p>
+
+<h2>Errores frecuentes</h2>
+<ul>
+<li>Usar el precio con IVA y los costos sin IVA, o al revés.</li>
+<li>Dejar fuera tu propio sueldo. Si trabajas en el negocio, es un costo fijo.</li>
+<li>Olvidar las comisiones del medio de pago o de la plataforma de venta.</li>
+<li>Calcular una vez y no actualizar cuando suben los insumos.</li>
+</ul>
+
+<h2>Límites del cálculo</h2>
+<p>Supone que el precio y el costo unitario no cambian con el volumen y que los costos fijos son constantes. En la práctica hay saltos: al superar cierta producción puede hacer falta otra persona u otro horno. Calcula un equilibrio para cada tramo. Tampoco muestra cuándo entra la plata: se puede estar sobre el equilibrio y quedarse sin caja si los clientes pagan tarde. Para eso hace falta un <a href="/plantillas/flujo-de-caja-excel/">flujo de caja</a>.</p>
+
+<h2>Si prefieres partir con la planilla hecha</h2>
+<p>La <a href="/plantillas/costos-y-precios-excel/">calculadora de costos, precios y punto de equilibrio</a> trae recetas, margen y markup, mezcla de productos y simulador de precios. Si estás preparando una postulación, mira <a href="/guias/plan-financiero-sercotec-corfo/">qué incluir en un plan financiero</a>. Y si tienes los datos repartidos en varias planillas, revisa la <a href="/consultoria-pymes/">consultoría para pymes</a>.</p>
+<p>Esta guía es informativa y no constituye asesoría contable ni tributaria.</p>
+</article>
+</div>
+</main>
+<footer class="pie-sitio"><div class="c">
+<p>© 2026 GF Analytics · Santiago, Chile · trabajo remoto y por escrito.</p>
+<p><a href="/consultoria-pymes/">Consultoría para pymes</a> · <a href="/consultoria-empresas/">Consultoría para medianas y grandes empresas</a></p>
+<p><a href="mailto:gf.freelance.1@gmail.com">gf.freelance.1@gmail.com</a> · <a href="https://es.fiverr.com/gfanalytics">Fiverr</a> · <a href="https://www.malt.com/profile/guillermofigueroa">Malt</a> · <a href="https://contra.com/guillermo_figueroa_e8ovhxcw">Contra</a> · <a href="https://github.com/gffreelance1-code/portafolio-datos">Portafolio en GitHub</a></p>
+</div></footer>
+</body>
+</html>

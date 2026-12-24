@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cómo calcular el NPS y su margen de error</title>
+<meta name="description" content="Cálculo del NPS, margen de error e intervalo de confianza, fórmulas para Excel, comparación de mediciones y tamaño de muestra.">
+<link rel="canonical" href="https://gffreelance1-code.github.io/guias/nps-margen-de-error/">
+<meta property="og:type" content="article"><meta property="og:site_name" content="GF Analytics"><meta property="og:locale" content="es_CL"><meta property="og:title" content="Cómo calcular el NPS y su margen de error"><meta property="og:description" content="Cálculo del NPS, margen de error e intervalo de confianza, fórmulas para Excel, comparación de mediciones y tamaño de muestra."><meta property="og:url" content="https://gffreelance1-code.github.io/guias/nps-margen-de-error/"><meta property="og:image" content="https://gffreelance1-code.github.io/img/og.png"><meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0b1326">
+<link rel="icon" href="/icono.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/estilo.css">
+<script src="/app.js" defer></script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Inicio", "item": "https://gffreelance1-code.github.io/"}, {"@type": "ListItem", "position": 2, "name": "Guías", "item": "https://gffreelance1-code.github.io/guias/"}, {"@type": "ListItem", "position": 3, "name": "NPS y margen de error", "item": "https://gffreelance1-code.github.io/guias/nps-margen-de-error/"}]}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Cómo calcular el NPS y su margen de error", "description": "Cálculo del NPS, margen de error e intervalo de confianza, fórmulas para Excel, comparación de mediciones y tamaño de muestra.", "datePublished": "2026-12-24", "inLanguage": "es", "mainEntityOfPage": "https://gffreelance1-code.github.io/guias/nps-margen-de-error/", "image": "https://gffreelance1-code.github.io/img/og.png", "author": {"@type": "Organization", "name": "GF Analytics", "url": "https://gffreelance1-code.github.io/"}, "publisher": {"@type": "Organization", "name": "GF Analytics", "url": "https://gffreelance1-code.github.io/"}}</script>
+</head>
+<body>
+<a class="saltar" href="#contenido">Saltar al contenido</a>
+<header class="cab"><nav class="c" aria-label="Principal">
+<a class="marca" href="/"><img src="/icono.svg" alt="" width="30" height="30">GF Analytics</a>
+<ul><li><a href="/#servicios">Servicios</a></li><li><a href="/consultoria-pymes/">Pymes</a></li><li><a href="/consultoria-empresas/">Empresas</a></li><li><a href="/herramientas/">Herramientas</a></li><li><a href="/plantillas/">Plantillas</a></li><li><a href="/#portafolio">Portafolio</a></li><li><a href="/guias/">Guías</a></li><li><a href="/#contacto">Contacto</a></li></ul>
+<a class="cta" href="mailto:gf.freelance.1@gmail.com?subject=Cotizaci%C3%B3n&amp;body=Qu%C3%A9%20necesito%3A%0A%0APara%20cu%C3%A1ndo%3A%0A%0AArchivos%20o%20datos%20con%20los%20que%20cuento%20%28sin%20adjuntar%20datos%20personales%20ni%20confidenciales%29%3A%0A">Cotizar</a>
+</nav></header>
+<main id="contenido">
+<div class="c interior">
+<nav class="migas" aria-label="Ruta"><a href="/">Inicio</a> › <a href="/guias/">Guías</a> › <span aria-current="page">NPS y margen de error</span></nav><article class="articulo"><h1>Cómo calcular el NPS y su margen de error</h1>
+<p>El NPS (Net Promoter Score) resume en un número la disposición de tus clientes a recomendarte. Como casi siempre sale de una muestra, tiene error. Sin ese margen es fácil celebrar una subida o alarmarse por una caída que es solo ruido.</p>
+
+<h2>Cómo se calcula el NPS</h2>
+<p>Se pregunta «¿Qué tan probable es que nos recomiendes?» en una escala de 0 a 10, y las respuestas se agrupan así:</p>
+<ul>
+<li><strong>Promotores:</strong> 9 y 10.</li>
+<li><strong>Pasivos:</strong> 7 y 8.</li>
+<li><strong>Detractores:</strong> 0 a 6.</li>
+</ul>
+<pre><code>NPS = % de promotores − % de detractores</code></pre>
+<p>El resultado va de −100 a +100 y se informa en puntos, no en porcentaje. Los pasivos no suman ni restan, pero sí cuentan en el total.</p>
+
+<h2>Ejemplo</h2>
+<p>Con 400 respuestas inventadas para el ejemplo: 200 promotores, 120 pasivos y 80 detractores.</p>
+<pre><code>% promotores = 200 / 400 = 50 %
+% detractores = 80 / 400 = 20 %
+NPS = 50 − 20 = 30</code></pre>
+
+<h2>El margen de error del NPS</h2>
+<p>No sirve la fórmula de una sola proporción, porque el NPS es la diferencia entre dos proporciones de la misma muestra. Si a cada respuesta le asignas +1 (promotor), 0 (pasivo) o −1 (detractor), el NPS es el promedio de esos valores, y su varianza es:</p>
+<pre><code>varianza = p + d − (p − d)²
+error estándar = √( varianza / n )
+margen de error (95 %) = 1,96 × error estándar</code></pre>
+<p>donde <em>p</em> es la proporción de promotores y <em>d</em> la de detractores, en tanto por uno. En el ejemplo: varianza = 0,50 + 0,20 − 0,09 = 0,61; error estándar = √(0,61 / 400) = 0,039; margen = 1,96 × 0,039 = 0,077.</p>
+<p>El informe correcto es: <strong>NPS de 30, con un margen de ±7,7 puntos (intervalo de 22,3 a 37,7, con 95 % de confianza)</strong>.</p>
+
+<h2>Cómo hacerlo en Excel</h2>
+<p>Con las notas de 0 a 10 en <code>A2:A401</code>:</p>
+<pre><code>D1: =CONTAR(A2:A401)
+D2: =CONTAR.SI(A2:A401; "&gt;=9")/D1
+D3: =CONTAR.SI(A2:A401; "&lt;=6")/D1
+D4: =100*(D2-D3)
+D5: =100*1,96*RAIZ((D2+D3-(D2-D3)^2)/D1)</code></pre>
+<p>D4 es el NPS y D5 su margen de error en puntos. <code>CONTAR</code> deja fuera las celdas con texto como «no sabe»; conviene informar cuántas fueron.</p>
+<p>Si no quieres armar la planilla, la <a href="/herramientas/nps/">calculadora de NPS con intervalo de confianza</a> lo hace desde los tres conteos.</p>
+
+<h2>Comparar dos mediciones</h2>
+<p>Supón que en la siguiente ola, también con 400 respuestas, hay 220 promotores, 104 pasivos y 76 detractores: el NPS es 36. Subió 6 puntos. Para saber si es distinguible del azar se combina el error de ambas muestras, que aquí son independientes:</p>
+<pre><code>error de la diferencia = √( error₁² + error₂² )
+margen (95 %) = 1,96 × error de la diferencia ≈ 10,8 puntos</code></pre>
+<p>La diferencia de 6 puntos es menor que su margen de 10,8, así que con estos datos no se puede afirmar que el NPS mejoró. Tampoco que se mantuvo igual. Si las mismas personas respondieron las dos veces, las muestras no son independientes y hay que analizar el cambio persona a persona.</p>
+
+<h2>Cuántas respuestas necesitas</h2>
+<p>Se despeja n de la fórmula del margen:</p>
+<pre><code>n = 1,96² × varianza / margen²</code></pre>
+<p>Con una varianza de 0,61 y un margen deseado de 5 puntos (0,05) hacen falta 938 respuestas. Si no tienes una medición previa, usa una varianza más alta para no quedarte corto. Para pasar de respuestas a invitaciones, divide por la tasa de respuesta que esperas. La <a href="/herramientas/tamano-de-muestra/">calculadora de tamaño de muestra</a> hace ese cálculo para proporciones simples.</p>
+
+<h2>Cuándo desconfiar del resultado</h2>
+<ul>
+<li><strong>Pocas respuestas:</strong> con menos de unas 30, o casi ningún detractor o promotor, la aproximación normal es mala.</li>
+<li><strong>Segmentos pequeños:</strong> cada sucursal o producto tiene su propio margen, mucho mayor que el total.</li>
+<li><strong>Autoselección:</strong> si contestan sobre todo los muy contentos o muy molestos, el margen no mide ese sesgo.</li>
+<li><strong>Composición distinta:</strong> si la muestra no se parece a tu cartera, puede hacer falta ponderar, y entonces el <a href="/guias/margen-de-error-encuesta-ponderada/">margen de error cambia</a>.</li>
+<li><strong>Cambio de método:</strong> otro canal, momento o redacción puede mover el NPS sin que la experiencia haya cambiado.</li>
+</ul>
+
+<h2>Qué hacer con el resultado</h2>
+<p>El NPS por sí solo no indica qué arreglar. Lee primero los comentarios de los detractores y agrúpalos en pocos temas, por ejemplo entrega, precio, atención y calidad del producto. Cuenta cuántos caen en cada uno y compara esa lista con lo que dicen los promotores. Elige uno o dos temas, define un cambio concreto y vuelve a medir con el mismo método. Así la siguiente comparación dice algo sobre lo que hiciste y no sobre cómo preguntaste.</p>
+<p>Conviene además fijar de antemano qué diferencia te haría tomar una decisión. Si con tu cantidad de respuestas el margen es mayor que esa diferencia, junta más respuestas o acumula varios meses antes de concluir.</p>
+
+<h2>Qué acompañar en el informe</h2>
+<p>Número de respuestas, tasa de respuesta, fechas, canal, distribución de promotores, pasivos y detractores, y margen de error. Agrega una pregunta abierta sobre el motivo de la nota: el número dice cuánto y las respuestas dicen por qué.</p>
+<p>Para analizar la encuesta completa en una planilla está la <a href="/plantillas/encuesta-satisfaccion-nps-excel/">plantilla de encuesta de satisfacción y NPS</a>.</p>
+<p>Si necesitas diseñar la encuesta, ponderarla o analizar las respuestas abiertas, <a href="/#contacto">pide una cotización por escrito</a> o revisa la <a href="/plantillas/ponderacion-de-encuestas/">plantilla de ponderación de encuestas</a>.</p>
+</article>
+</div>
+</main>
+<footer class="pie-sitio"><div class="c">
+<p>© 2026 GF Analytics · Santiago, Chile · trabajo remoto y por escrito.</p>
+<p><a href="/consultoria-pymes/">Consultoría para pymes</a> · <a href="/consultoria-empresas/">Consultoría para medianas y grandes empresas</a></p>
+<p><a href="mailto:gf.freelance.1@gmail.com">gf.freelance.1@gmail.com</a> · <a href="https://es.fiverr.com/gfanalytics">Fiverr</a> · <a href="https://www.malt.com/profile/guillermofigueroa">Malt</a> · <a href="https://contra.com/guillermo_figueroa_e8ovhxcw">Contra</a> · <a href="https://github.com/gffreelance1-code/portafolio-datos">Portafolio en GitHub</a></p>
+</div></footer>
+</body>
+</html>
