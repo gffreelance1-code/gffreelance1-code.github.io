@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cotizador de servicios de datos | GF Analytics</title>
+<meta name="description" content="Elige el tamaño de tu organización y el servicio, mira el precio de partida en USD y el plazo, y envía la solicitud desde tu propio correo.">
+<link rel="canonical" href="https://gffreelance1-code.github.io/cotizar/">
+<meta property="og:type" content="website"><meta property="og:site_name" content="GF Analytics"><meta property="og:locale" content="es_CL"><meta property="og:title" content="Cotizador de servicios de datos | GF Analytics"><meta property="og:description" content="Elige el tamaño de tu organización y el servicio, mira el precio de partida en USD y el plazo, y envía la solicitud desde tu propio correo."><meta property="og:url" content="https://gffreelance1-code.github.io/cotizar/"><meta property="og:image" content="https://gffreelance1-code.github.io/img/og.png"><meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0b1326">
+<link rel="icon" href="/icono.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/estilo.css">
+<script src="/app.js" defer></script>
+<script src="/cotizar.js" defer></script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Inicio", "item": "https://gffreelance1-code.github.io/"}, {"@type": "ListItem", "position": 2, "name": "Cotizar", "item": "https://gffreelance1-code.github.io/cotizar/"}]}</script>
+</head>
+<body>
+<a class="saltar" href="#contenido">Saltar al contenido</a>
+<header class="cab"><nav class="c" aria-label="Principal">
+<a class="marca" href="/"><img src="/icono.svg" alt="" width="30" height="30">GF Analytics</a>
+<ul><li><a href="/#servicios">Servicios</a></li><li><a href="/consultoria-pymes/">Pymes</a></li><li><a href="/consultoria-empresas/">Empresas</a></li><li><a href="/herramientas/">Herramientas</a></li><li><a href="/plantillas/">Plantillas</a></li><li><a href="/#portafolio">Portafolio</a></li><li><a href="/guias/">Guías</a></li><li><a href="/#contacto">Contacto</a></li></ul>
+<a class="cta" href="/cotizar/" aria-current="page">Cotizar</a>
+</nav></header>
+<main id="contenido">
+<div class="c interior cotizar">
+<nav class="migas" aria-label="Ruta"><a href="/">Inicio</a> › <span aria-current="page">Cotizar</span></nav>
+<h1>Cotiza tu proyecto</h1>
+<p class="entrada">Mira el precio de partida y arma tu solicitud. Respuesta en 24 horas hábiles.</p>
+<p>Escríbenos directo a <a href="mailto:gf.freelance.1@gmail.com?subject=Cotizaci%C3%B3n&amp;body=Qu%C3%A9%20necesito%3A%0D%0A%0D%0APara%20cu%C3%A1ndo%3A%0D%0A%0D%0AArchivos%20o%20datos%20con%20los%20que%20cuento%20%28sin%20adjuntar%20datos%20personales%20ni%20confidenciales%29%3A%0D%0A">gf.freelance.1@gmail.com</a> <button type="button" class="boton sec chico" data-copiar="gf.freelance.1@gmail.com" hidden>Copiar correo</button></p>
+<noscript><p class="llamado">El cotizador necesita JavaScript. Sin él, escribe al correo de arriba contando qué necesitas y para cuándo, sin datos personales ni confidenciales. Precios de partida: <a href="/consultoria-pymes/">pymes</a> y <a href="/consultoria-empresas/">medianas y grandes empresas</a>.</p></noscript>
+<form class="calc" id="cotizador" hidden>
+<div class="campos">
+<label for="c-tam">Tamaño de tu organización<select id="c-tam"><option value="pymes">Pyme</option><option value="empresas">Mediana o gran empresa</option></select></label>
+<label for="c-serv">Servicio<select id="c-serv"></select></label>
+</div>
+<output for="c-tam c-serv" aria-live="polite"><b id="c-precio"></b><span id="c-plazo"></span></output>
+<p class="nota-calc">Precio «desde», en dólares. El monto y el plazo finales se cierran en la cotización escrita, antes de empezar. <a id="c-pagina" href="/consultoria-pymes/">Ver qué incluye cada servicio</a>.</p>
+<p class="llamado" id="c-aviso">No escribas datos personales ni confidenciales (nombres de clientes, RUT, claves, cifras internas) ni adjuntes archivos con ellos.</p>
+<label for="c-que">Qué necesitas<textarea id="c-que" rows="5" maxlength="1000" aria-describedby="c-aviso c-cuenta"></textarea></label>
+<p class="rot cuenta" id="c-cuenta"></p>
+<label for="c-cuando">Para cuándo<input id="c-cuando" type="text" maxlength="80" autocomplete="off"></label>
+<h2>Envía la solicitud</h2>
+<p>El mensaje se envía desde tu propio correo: esta página no envía ni guarda nada. Elige una vía, revisa el texto y presiona «Enviar» en tu correo.</p>
+<p class="acciones"><a class="boton" id="c-gmail" target="_blank" rel="noopener">Abrir en Gmail web</a><a class="boton sec" id="c-mailto">Abrir en mi programa de correo</a><button type="button" class="boton sec" id="c-copiar">Copiar solicitud</button></p>
+<p class="aviso-largo" id="c-largo" role="status"></p>
+<p class="nota-calc">En el celular, si Gmail web no muestra el texto, usa tu programa de correo o copia la solicitud.</p>
+<details id="c-vista"><summary>Ver el mensaje completo</summary><textarea id="c-texto" rows="14" readonly aria-label="Mensaje completo"></textarea></details>
+</form>
+</div>
+</main>
+<footer class="pie-sitio"><div class="c">
+<p>© 2026 GF Analytics · Santiago, Chile · trabajo remoto y por escrito.</p>
+<p><a href="/consultoria-pymes/">Consultoría para pymes</a> · <a href="/consultoria-empresas/">Consultoría para medianas y grandes empresas</a></p>
+<p><a href="mailto:gf.freelance.1@gmail.com">gf.freelance.1@gmail.com</a> · <a href="https://www.linkedin.com/company/gf-analytics">LinkedIn</a> · <a href="https://es.fiverr.com/gfanalytics">Fiverr</a> · <a href="https://www.malt.com/profile/guillermofigueroa">Malt</a> · <a href="https://contra.com/guillermo_figueroa_e8ovhxcw">Contra</a> · <a href="https://github.com/gffreelance1-code/portafolio-datos">Portafolio en GitHub</a></p>
+</div></footer>
+</body>
+</html>

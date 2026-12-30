@@ -255,3 +255,17 @@ code{font-family:var(--mono);font-size:.9em}
 .calc input:user-invalid{border-color:var(--naranja)}
 .calc output{display:block;padding:14px 16px;background:var(--panel2);border-left:3px solid var(--verde)}
 .calc output b{font:700 1.35rem var(--mono)}
+
+/* cotizador */
+.cotizar{max-width:860px}
+.cotizar .entrada{margin-bottom:.6em}
+.boton.chico{min-height:36px;padding:5px 12px;font-size:.88rem}
+.calc textarea{font:inherit;width:100%;padding:8px 10px;border:1px solid var(--linea);border-radius:var(--r);background:var(--panel2);color:var(--tinta);resize:vertical}
+.calc output span{display:block;color:var(--suave)}
+.calc h2{font-size:1.4rem;margin-top:1.2em}
+.calc .nota-calc{font-size:.9rem;color:var(--suave);margin:10px 0 14px}
+.calc .cuenta{text-align:right;margin:4px 0 8px}
+.calc a.boton[aria-disabled]{opacity:.45;cursor:not-allowed;transform:none;box-shadow:none}
+.calc .aviso-largo{color:var(--naranja);font-weight:600}
+.calc .aviso-largo:empty{margin:0}
+.calc summary{cursor:pointer;font-weight:700;margin-bottom:8px}

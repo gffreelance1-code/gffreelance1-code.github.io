@@ -58,14 +58,15 @@
   }
 
   /* Copiar el correo */
-  var boton = document.querySelector("[data-copiar]");
-  if (boton && navigator.clipboard) {
-    var texto = boton.textContent;
-    boton.hidden = false;
-    boton.addEventListener("click", function () {
-      navigator.clipboard.writeText(boton.getAttribute("data-copiar")).then(function () {
-        boton.textContent = "Correo copiado";
-        setTimeout(function () { boton.textContent = texto; }, 2200);
+  if (navigator.clipboard) {
+    [].forEach.call(document.querySelectorAll("[data-copiar]"), function (boton) {
+      var texto = boton.textContent;
+      boton.hidden = false;
+      boton.addEventListener("click", function () {
+        navigator.clipboard.writeText(boton.getAttribute("data-copiar")).then(function () {
+          boton.textContent = "Correo copiado";
+          setTimeout(function () { boton.textContent = texto; }, 2200);
+        });
       });
     });
   }
